@@ -580,7 +580,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- 상단 헤더 (KMA 로고 + 배지 + 발송 설정) -->
+    <!-- 상단 헤더 (KMA 로고 + 배지; 관리자 모드 시에만 발송 설정 노출) -->
     <div class="topbar">
       <div class="brand-group">
         <div class="kma-logo-box" title="한국능률협회 KMA">
@@ -592,7 +592,7 @@
         </div>
         <span class="badge">서울형 매력일자리 · 모바일 서류 제출</span>
       </div>
-      <button type="button" class="btn" id="openSettingsBtn">⚙️ 발송 설정</button>
+      <button type="button" class="btn" id="openSettingsBtn" style="display:none;">⚙️ 발송 설정</button>
     </div>
 
     <!-- ==================== STEP 1: 첫 화면 (안내 및 서류 선택) ==================== -->
@@ -635,7 +635,6 @@
     <div id="step2FormArea" style="display:none;">
       <div class="form-nav-bar">
         <button type="button" class="btn" id="backToStep1Btn">← 서류 다시 선택하기</button>
-        <button type="button" class="btn" id="fillSampleBtn">예시 채우기 (빈 항목만)</button>
       </div>
 
       <!-- 서류 1: 참여자 취업 정보 및 동의서 -->
@@ -1127,10 +1126,10 @@
     </div>
   </div>
 
-  <!-- 발송 설정 모달 -->
+  <!-- 관리자용 발송 설정 모달 -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h2>이메일 발송 설정</h2>
+      <h2>이메일 발송 설정 (관리자)</h2>
       <p class="desc" style="margin-bottom:12px;">Google Apps Script 웹 앱 URL과 수신 이메일을 저장하면 '이메일로 발송하기' 클릭 시 PDF가 자동 전송됩니다.</p>
       <div class="field">
         <label class="field-label" for="scriptUrlInput">Google Apps Script 웹 앱 URL</label>
@@ -1277,79 +1276,6 @@
       syncPreview();
     });
 
-    document.getElementById('fillSampleBtn').addEventListener('click', () => {
-      const docType = getCurrentDocType();
-      if (docType === 'job_info') {
-        if (!document.getElementById('companyName').value.trim()) {
-          document.getElementById('companyName').value = '(주)매력마케팅';
-        }
-        if (!document.getElementById('contractType').value) {
-          selectChoiceValue('contractType', '정규직');
-        }
-        if (!document.getElementById('insuranceYn').value) {
-          selectChoiceValue('insuranceYn', 'O');
-        }
-        if (!document.getElementById('jobDuty').value.trim()) {
-          document.getElementById('jobDuty').value = '디지털 콘텐츠 기획 및 SNS 마케팅 운영';
-        }
-        if (!document.getElementById('consentYn').value) {
-          selectChoiceValue('consentYn', '동의');
-        }
-        if (!document.getElementById('applicantName').value.trim()) {
-          document.getElementById('applicantName').value = '홍길동';
-        }
-      } else {
-        if (!document.getElementById('participantGroup').value) {
-          selectChoiceValue('participantGroup', '한국인');
-        }
-        if (!document.getElementById('storyName').value.trim()) {
-          document.getElementById('storyName').value = '홍길동';
-        }
-        if (!document.getElementById('storyAge').value.trim()) {
-          document.getElementById('storyAge').value = '26';
-        }
-        if (!document.getElementById('storyCompany').value.trim()) {
-          document.getElementById('storyCompany').value = '(주)매력마케팅';
-        }
-        if (!document.getElementById('storyHireDate').value.trim()) {
-          document.getElementById('storyHireDate').value = '2026-08-03';
-        }
-        if (!document.getElementById('storyJobField').value.trim()) {
-          document.getElementById('storyJobField').value = '디지털 마케팅 기획';
-        }
-        if (!document.getElementById('storyQ1').value.trim()) {
-          document.getElementById('storyQ1').value = 'AI 활용 마케팅 실무 역량을 쌓고 싶어 신청했으며, 인턴십 기간 중 콘텐츠 기획과 광고 성과 분석을 맡아 정규직 전환 후에도 브랜드 캠페인 운영을 담당하고 있습니다.';
-        }
-        if (!document.getElementById('storyQ2').value.trim()) {
-          document.getElementById('storyQ2').value = '실무 교육과 포트폴리오 피드백, 자소서 첨삭 덕분에 기업이 원하는 직무 역량을 명확히 정리할 수 있어 취업에 큰 도움이 되었습니다.';
-        }
-        if (!document.getElementById('storyQ3').value.trim()) {
-          document.getElementById('storyQ3').value = '수료생과 현직자 간 네트워킹 자리가 정기적으로 마련되면 더 좋겠습니다.';
-        }
-        if (!document.getElementById('storyQ4').value.trim()) {
-          document.getElementById('storyQ4').value = '교육과 멘토링 과정을 적극 활용해 본인만의 실무 프로젝트를 완성해 보시길 응원합니다!';
-        }
-        if (!document.getElementById('storyPrivacyYn').value) {
-          selectChoiceValue('storyPrivacyYn', '동의함');
-        }
-        if (!document.getElementById('storyNoticeYn').value) {
-          selectChoiceValue('storyNoticeYn', '동의함');
-        }
-      }
-
-      if (!hasSigned) {
-        ctx.font = 'bold 34px "Malgun Gothic", sans-serif';
-        ctx.fillStyle = '#111827';
-        const signerName = (docType === 'job_info'
-          ? document.getElementById('applicantName').value.trim()
-          : document.getElementById('storyName').value.trim()) || '홍길동';
-        ctx.fillText(signerName, 260, 88);
-        hasSigned = true;
-      }
-      syncPreview();
-      showMsg('ok', '비어 있는 항목에 예시 내용을 채웠습니다. 기존 선택·입력값은 유지됩니다.');
-    });
-
     function showMsg(type, text) {
       const el = document.getElementById('statusMsg');
       el.className = 'msg ' + type;
@@ -1491,7 +1417,6 @@
       }
     }
 
-    // 블록을 A4 페이지 단위로 추가 (높이가 1페이지를 넘으면 자연스럽게 다음 페이지로 분할)
     async function appendElementToPdf(pdf, el, isFirstPage, marginMm = 8) {
       const canvasImg = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
       const pageWidth = pdf.internal.pageSize.getWidth();
@@ -1543,7 +1468,6 @@
       if (docType === 'job_info') {
         await appendElementToPdf(pdf, document.getElementById('pdfSheetJobInfo'), true, 8);
       } else {
-        // 수기 본문은 양에 따라 1~2페이지로 구성하고, 동의서는 반드시 새 페이지부터 시작
         await appendElementToPdf(pdf, document.getElementById('storyBodyBlock'), true, 8);
         pdf.addPage();
         await appendElementToPdf(pdf, document.getElementById('storyConsentBlock'), true, 8);
@@ -1580,12 +1504,29 @@
       showMsg('ok', `${fileName} 다운로드가 시작되었습니다.`);
     });
 
+    // 관리자용 발송 설정 모달 (?admin=1 또는 Ctrl+Shift+S 로 열기)
     const modal = document.getElementById('settingsModal');
-    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const isAdminQuery = new URLSearchParams(window.location.search).get('admin') === '1';
+    if (isAdminQuery) {
+      openSettingsBtn.style.display = 'inline-block';
+    }
+
+    function openAdminSettingsModal() {
+      openSettingsBtn.style.display = 'inline-block';
       document.getElementById('scriptUrlInput').value = localStorage.getItem(STORAGE_KEY_URL) || '';
       document.getElementById('recipientEmailInput').value = localStorage.getItem(STORAGE_KEY_EMAIL) || DEFAULT_RECIPIENT;
       modal.classList.add('open');
+    }
+
+    openSettingsBtn.addEventListener('click', openAdminSettingsModal);
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
+        e.preventDefault();
+        openAdminSettingsModal();
+      }
     });
+
     document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('open'));
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
       const url = document.getElementById('scriptUrlInput').value.trim();
@@ -1642,7 +1583,7 @@
         });
         showMsg('ok', `${recipientEmail}로 [${meta.docLabel}] PDF 발송 요청을 완료했습니다.`);
       } catch (e) {
-        showMsg('error', '발송 중 오류가 발생했습니다. 설정(⚙️)의 웹 앱 URL을 확인해 주세요.');
+        showMsg('error', '발송 중 오류가 발생했습니다. 관리자 설정에서 웹 앱 URL을 확인해 주세요.');
       } finally {
         btn.disabled = false;
         btn.textContent = '이메일로 발송하기';
