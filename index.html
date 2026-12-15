@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>서울형 매력일자리 참여자 서류 제출</title>
+  <title>2026 서울시 매력일자리 사업 참여자 서류 제출</title>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
@@ -51,6 +51,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .kma-logo-box {
@@ -60,7 +61,14 @@
       border: 1px solid #e5e7eb;
       border-radius: 10px;
       padding: 6px 12px;
-      height: 36px;
+      height: 40px;
+    }
+
+    .kma-logo-box img {
+      height: 28px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .badge {
@@ -580,27 +588,23 @@
 </head>
 <body>
   <div class="container">
-    <!-- 상단 헤더 (KMA 로고 + 배지; 관리자 모드 시에만 발송 설정 노출) -->
+    <!-- 상단 헤더 (KMA 로고 이미지 + 배지; 관리자 모드 시에만 발송 설정 노출) -->
     <div class="topbar">
       <div class="brand-group">
         <div class="kma-logo-box" title="한국능률협회 KMA">
-          <svg width="64" height="22" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" aria-label="KMA">
-            <path d="M8 8 H22 V28 L42 8 H58 L35 30 L59 52 H42 L22 33 V52 H8 Z" fill="#3B455E"/>
-            <path d="M68 52 V8 H81 V14 C84 10 89 7 95 7 C101 7 106 10 109 15 C113 10 118 7 125 7 C134 7 140 13 140 24 V52 H127 V26 C127 20 124 17 119 17 C114 17 111 20 111 26 V52 H98 V26 C98 20 95 17 90 17 C85 17 81 20 81 26 V52 Z" fill="#3B455E"/>
-            <path d="M156 8 L175 52 H161 L157 42 H143 L139 52 H126 L145 8 Z M150 21 L146 32 H154 Z" fill="#3B455E"/>
-          </svg>
+          <img src="./kma-logo.png" alt="2026 서울시 매력일자리 사업 한국능률협회 KMA" />
         </div>
-        <span class="badge">서울형 매력일자리 · 모바일 서류 제출</span>
+        <span class="badge">2026 서울시 매력일자리 사업 · 모바일 서류 제출</span>
       </div>
       <button type="button" class="btn" id="openSettingsBtn" style="display:none;">⚙️ 발송 설정</button>
     </div>
 
     <!-- ==================== STEP 1: 첫 화면 (안내 및 서류 선택) ==================== -->
     <div id="step1Landing" class="card">
-      <h1>서울형 매력일자리 참여자 온라인 서류 제출</h1>
+      <h1>2026 서울시 매력일자리 사업 참여자 온라인 서류 제출</h1>
       <p class="intro-text">
-        안녕하세요, <strong>한국능률협회 매력일자리 운영사무국</strong>입니다.<br />
-        본 홈페이지는 매력일자리 사업 관련 서류를 편리하게 작성·제출하실 수 있도록 마련된 온라인 제출 창구입니다.<br />
+        안녕하세요, <strong>한국능률협회 2026 서울시 매력일자리 사업 운영사무국</strong>입니다.<br />
+        본 홈페이지는 2026 서울시 매력일자리 사업 관련 서류를 편리하게 작성·제출하실 수 있도록 마련된 온라인 제출 창구입니다.<br />
         작성하고자 하시는 서류를 아래에서 선택하신 후 <strong>[다음]</strong> 버튼을 눌러 관련 정보를 응답해 주시기 바랍니다.
       </p>
 
@@ -610,7 +614,7 @@
 
       <div class="contact-box">
         <strong>※ 문의처</strong><br />
-        한국능률협회 매력일자리 운영사무국 &nbsp;|&nbsp; <strong>kmajobmate@kmamail.kr</strong>
+        한국능률협회 2026 서울시 매력일자리 사업 운영사무국 &nbsp;|&nbsp; <strong>kmajobmate@kmamail.kr</strong>
       </div>
 
       <div class="section-title">작성하실 서류를 선택해 주세요</div>
@@ -698,7 +702,7 @@
           <div class="section-title">□ 개인정보 수집·이용 동의</div>
           <div class="consent-box">
             <strong>매력일자리 사업 참여자를 위한 개인정보 수집·이용 동의서</strong>
-            <p style="margin:6px 0 8px;">서울시는 서울형 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</p>
+            <p style="margin:6px 0 8px;">서울시는 2026 서울시 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</p>
             <table class="consent-table">
               <thead>
                 <tr>
@@ -710,7 +714,7 @@
               <tbody>
                 <tr>
                   <td>매력 참여 종료 후 취업 정보<br>- 취업처명, 취업방법, 근로계약 형태, 고용보험 가입 여부, 수행업무</td>
-                  <td>매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
+                  <td>2026 서울시 매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
                   <td><strong>3년</strong></td>
                 </tr>
               </tbody>
@@ -863,8 +867,8 @@
           <div class="consent-box">
             <strong>□ 개인정보의 수집·이용</strong>
             <ul class="notice-list">
-              <li><strong>수집·이용 목적 :</strong> 작성자 본인 확인, 매력일자리사업 성과 분석</li>
-              <li><strong>수집 항목 :</strong> 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
+              <li><strong>수집·이용 목적 :</strong> 작성자 본인 확인, 2026 서울시 매력일자리 사업 성과 분석</li>
+              <li><strong>수집 항목 :</strong> 2026 서울시 매력일자리 사업 참여이력, 성명, 나이, 취업정보</li>
               <li><strong>보유기간 및 이용기간 :</strong> <strong>5년</strong></li>
               <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
             </ul>
@@ -882,7 +886,7 @@
           <div class="consent-box">
             <strong>□ 유의사항</strong>
             <ol class="notice-list">
-              <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
+              <li>제출한 취업성공 수기는 2026 서울시 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
               <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
               <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
             </ol>
@@ -938,7 +942,7 @@
           <button type="button" class="btn btn-primary" id="previewBtn">서류 확인 및 PDF 출력하기</button>
           <button type="button" class="btn btn-success" id="sendEmailBtn">이메일로 발송하기</button>
           <div class="submit-helper-note">
-            ※ ‘이메일로 발송하기’를 누르시면 매력일자리 운영사무국 메일(kmajobmate@kmamail.kr)로 자동 제출됩니다.
+            ※ ‘이메일로 발송하기’를 누르시면 2026 서울시 매력일자리 사업 운영사무국 메일(kmajobmate@kmamail.kr)로 자동 제출됩니다.
           </div>
         </div>
 
@@ -980,7 +984,7 @@
             <div class="doc-sub">□ 개인정보 수집·이용 동의</div>
             <div class="doc-agree-box">
               <div style="font-weight:700; margin-bottom:4px;">매력일자리 사업 참여자를 위한 개인정보 수집·이용 동의서</div>
-              <div style="margin-bottom:6px;">서울시는 서울형 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</div>
+              <div style="margin-bottom:6px;">서울시는 2026 서울시 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</div>
               <div style="font-weight:700; margin-bottom:4px;">□ 개인정보 수집‧이용 내역</div>
               <table class="doc-table" style="margin-bottom:6px;">
                 <thead>
@@ -993,7 +997,7 @@
                 <tbody>
                   <tr>
                     <td style="text-align:left;">매력 참여 종료 후 취업 정보<br>- 취업처명, 취업방법, 근로계약 형태, 고용보험 가입 여부, 수행업무</td>
-                    <td style="text-align:left;">매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
+                    <td style="text-align:left;">2026 서울시 매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
                     <td><strong>3년</strong></td>
                   </tr>
                 </tbody>
@@ -1080,11 +1084,11 @@
             <div id="storyConsentBlock" class="pdf-sheet">
               <div class="doc-agree-box" style="margin-top:0;">
                 <div style="font-weight:700; margin-bottom:4px;">【붙임】 개인정보 수집∙이용 동의서</div>
-                <div style="margin-bottom:6px;">서울특별시는 매력일자리사업 참여자들의 개인정보 보호에 최선을 다하고 있습니다.</div>
+                <div style="margin-bottom:6px;">서울특별시는 2026 서울시 매력일자리 사업 참여자들의 개인정보 보호에 최선을 다하고 있습니다.</div>
                 <div style="font-weight:700;">□ 개인정보의 수집·이용</div>
                 <ul class="notice-list" style="margin-top:4px; margin-bottom:6px;">
-                  <li>수집·이용 목적 : 작성자 본인 확인, 매력일자리사업 성과 분석</li>
-                  <li>수집 항목 : 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
+                  <li>수집·이용 목적 : 작성자 본인 확인, 2026 서울시 매력일자리 사업 성과 분석</li>
+                  <li>수집 항목 : 2026 서울시 매력일자리 사업 참여이력, 성명, 나이, 취업정보</li>
                   <li>보유기간 및 이용기간 : <strong>5년</strong></li>
                   <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
                 </ul>
@@ -1095,7 +1099,7 @@
 
                 <div style="font-weight:700; margin-top:8px;">□ 유의사항</div>
                 <ol class="notice-list" style="margin-top:4px; margin-bottom:6px;">
-                  <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
+                  <li>제출한 취업성공 수기는 2026 서울시 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
                   <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
                   <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
                 </ol>
@@ -1418,7 +1422,7 @@
     }
 
     async function appendElementToPdf(pdf, el, isFirstPage, marginMm = 8) {
-      const canvasImg = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
+      const canvasImg = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
       const usableWidth = pageWidth - marginMm * 2;
@@ -1554,7 +1558,7 @@
         link.href = pdfDataUri;
         link.download = meta.fileName;
         link.click();
-        const subject = encodeURIComponent(`[매력일자리 ${meta.docLabel}] ${meta.applicantName} (${meta.companyName})`);
+        const subject = encodeURIComponent(`[2026 서울시 매력일자리 사업 ${meta.docLabel}] ${meta.applicantName} (${meta.companyName})`);
         const body = encodeURIComponent(`서류구분: ${meta.docLabel}\n성명: ${meta.applicantName}\n취업처명: ${meta.companyName}\n동의여부: ${meta.consentStatus}\n\n방금 다운로드된 PDF 파일을 첨부해 발송해 주세요.`);
         window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
         showMsg('ok', `PDF를 저장했고 ${recipientEmail} 메일 작성을 열었습니다.`);
