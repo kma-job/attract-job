@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울형 매력일자리 참여자 서류 제출</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d1d5db;
+      --primary: #1d4ed8;
+      --primary-ink: #ffffff;
+      --accent-soft: #eff6ff;
+      --danger: #b91c1c;
+      --ok: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px 12px 56px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kma-logo-box {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 6px 12px;
+      height: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-success {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .intro-text {
+      font-size: 14.5px;
+      color: #1f2937;
+      margin: 0 0 14px;
+    }
+
+    .legal-notice-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #7f1d1d;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .contact-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111827;
+    }
+
+    .doc-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+
+    .doc-select-btn {
+      text-align: left;
+      border: 2px solid var(--line);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .doc-select-btn.active {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+    }
+
+    .doc-select-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .doc-select-btn.active .doc-select-title {
+      color: var(--primary);
+    }
+
+    .doc-select-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .guide-banner {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+
+    .guide-banner h3 {
+      margin: 10px 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .guide-banner ul {
+      margin: 4px 0 8px;
+      padding-left: 18px;
+    }
+
+    .guide-banner li {
+      margin-bottom: 3px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .inline-hint {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .question-guide {
+      background: #f1f5f9;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input[readonly] {
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .choice-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .consent-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .consent-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .consent-table th,
+    .consent-table td {
+      border: 1px solid #9ca3af;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .consent-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .notice-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: #374151;
+    }
+
+    .notice-list li {
+      margin-bottom: 4px;
+    }
+
+    .sig-wrap {
+      border: 1.5px dashed #9ca3af;
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    canvas#sigCanvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      touch-action: none;
+      background: #fcfcfd;
+      border-radius: 8px;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sig-legal-note {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .date-cell {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-stack .btn {
+      padding: 14px;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .submit-helper-note {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ok);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .msg.error {
+      display: block;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .msg.ok {
+      display: block;
+      background: #ecfdf5;
+      color: var(--ok);
+      border: 1px solid #a7f3d0;
+    }
+
+    /* PDF 출력용 공식 서식 영역 */
+    .doc-preview-wrap {
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    .pdf-sheet {
+      width: 720px;
+      background: #ffffff;
+      color: #111111;
+      padding: 24px 28px;
+      border: 1px solid #d1d5db;
+      margin: 0 auto;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .doc-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 12px 0 6px;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #374151;
+      padding: 6px 8px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .doc-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .doc-agree-box {
+      border: 1px solid #374151;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .doc-sign-line {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .doc-sign-img {
+      height: 42px;
+      max-width: 110px;
+      object-fit: contain;
+      vertical-align: middle;
+      border-bottom: 1px solid #374151;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 헤더 (KMA 로고 + 배지 + 발송 설정) -->
+    <div class="topbar">
+      <div class="brand-group">
+        <div class="kma-logo-box" title="한국능률협회 KMA">
+          <svg width="64" height="22" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg" aria-label="KMA">
+            <path d="M8 8 H22 V28 L42 8 H58 L35 30 L59 52 H42 L22 33 V52 H8 Z" fill="#3B455E"/>
+            <path d="M68 52 V8 H81 V14 C84 10 89 7 95 7 C101 7 106 10 109 15 C113 10 118 7 125 7 C134 7 140 13 140 24 V52 H127 V26 C127 20 124 17 119 17 C114 17 111 20 111 26 V52 H98 V26 C98 20 95 17 90 17 C85 17 81 20 81 26 V52 Z" fill="#3B455E"/>
+            <path d="M156 8 L175 52 H161 L157 42 H143 L139 52 H126 L145 8 Z M150 21 L146 32 H154 Z" fill="#3B455E"/>
+          </svg>
+        </div>
+        <span class="badge">서울형 매력일자리 · 모바일 서류 제출</span>
+      </div>
+      <button type="button" class="btn" id="openSettingsBtn">⚙️ 발송 설정</button>
+    </div>
+
+    <!-- ==================== STEP 1: 첫 화면 (안내 및 서류 선택) ==================== -->
+    <div id="step1Landing" class="card">
+      <h1>서울형 매력일자리 참여자 온라인 서류 제출</h1>
+      <p class="intro-text">
+        안녕하세요, <strong>한국능률협회 매력일자리 운영사무국</strong>입니다.<br />
+        본 홈페이지는 매력일자리 사업 관련 서류를 편리하게 작성·제출하실 수 있도록 마련된 온라인 제출 창구입니다.<br />
+        작성하고자 하시는 서류를 아래에서 선택하신 후 <strong>[다음]</strong> 버튼을 눌러 관련 정보를 응답해 주시기 바랍니다.
+      </p>
+
+      <div class="legal-notice-box">
+        ※ 본 홈페이지를 통해 작성·서명하여 제출하시는 서류는 청년 각 개인이 직접 자필로 작성·날인한 공식 서류와 동일한 효력을 가짐을 안내드립니다.
+      </div>
+
+      <div class="contact-box">
+        <strong>※ 문의처</strong><br />
+        한국능률협회 매력일자리 운영사무국 &nbsp;|&nbsp; <strong>kmajobmate@kmamail.kr</strong>
+      </div>
+
+      <div class="section-title">작성하실 서류를 선택해 주세요</div>
+      <div class="doc-selector-grid">
+        <button type="button" class="doc-select-btn active" data-doc="job_info">
+          <div class="doc-select-title">1. 매력일자리 참여자 취업 정보 및 동의서</div>
+          <div class="doc-select-sub">취업처·근로계약 형태·고용보험 가입 여부 및 개인정보 수집·이용 동의(보유기간 3년)</div>
+        </button>
+        <button type="button" class="doc-select-btn" data-doc="success_story">
+          <div class="doc-select-title">2. 매력일자리 참여자 취업성공 수기</div>
+          <div class="doc-select-sub">참여·취업 정보, 취업성공 수기 4문항 및 개인정보·이용허락 동의(보유기간 5년)</div>
+        </button>
+      </div>
+      <input type="hidden" id="selectedDoc" value="job_info" />
+
+      <div class="action-stack">
+        <button type="button" class="btn btn-primary" id="goToFormBtn">다음 (선택한 서류 작성하기) →</button>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 2: 서류 작성 화면 ==================== -->
+    <div id="step2FormArea" style="display:none;">
+      <div class="form-nav-bar">
+        <button type="button" class="btn" id="backToStep1Btn">← 서류 다시 선택하기</button>
+        <button type="button" class="btn" id="fillSampleBtn">예시 채우기 (빈 항목만)</button>
+      </div>
+
+      <!-- 서류 1: 참여자 취업 정보 및 동의서 -->
+      <div id="formJobInfo">
+        <div class="card">
+          <h1>매력일자리 참여자 취업 정보 및 동의서</h1>
+          <p class="desc">항목을 입력하고 서명한 뒤, 서류를 확인하고 PDF 저장 및 운영사무국 이메일 발송을 진행해 주세요.</p>
+
+          <div class="section-title">□ 취업 정보</div>
+
+          <div class="field">
+            <label class="field-label">취업분야 <span class="req">*</span></label>
+            <div class="choice-grid" data-target="jobField">
+              <button type="button" class="choice-btn active" data-val="민간">민간</button>
+              <button type="button" class="choice-btn" data-val="공공">공공</button>
+            </div>
+            <input type="hidden" id="jobField" value="민간" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="companyName">취업처명 <span class="req">*</span></label>
+            <input type="text" id="companyName" placeholder="예: (주)OOO기업" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">취업방법 <span class="req">*</span></label>
+            <div class="choice-grid" data-target="jobMethod">
+              <button type="button" class="choice-btn active" data-val="개인취업">개인취업</button>
+              <button type="button" class="choice-btn" data-val="매력근무처 취업">매력근무처 취업</button>
+              <button type="button" class="choice-btn" data-val="창업">창업</button>
+            </div>
+            <input type="hidden" id="jobMethod" value="개인취업" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">근로계약 형태 <span class="req">*</span></label>
+            <div class="choice-grid" data-target="contractType">
+              <button type="button" class="choice-btn" data-val="정규직">정규직</button>
+              <button type="button" class="choice-btn" data-val="비정규직">비정규직</button>
+              <button type="button" class="choice-btn" data-val="창업">창업</button>
+            </div>
+            <input type="hidden" id="contractType" value="" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">고용보험 가입 여부 <span class="req">*</span></label>
+            <div class="choice-grid" data-target="insuranceYn">
+              <button type="button" class="choice-btn" data-val="O">O (가입)</button>
+              <button type="button" class="choice-btn" data-val="X">X (미가입)</button>
+            </div>
+            <input type="hidden" id="insuranceYn" value="" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="jobDuty">수행업무 <span class="req">*</span></label>
+            <textarea id="jobDuty" placeholder="담당하시는 주요 업무를 간략히 적어주세요."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">□ 개인정보 수집·이용 동의</div>
+          <div class="consent-box">
+            <strong>매력일자리 사업 참여자를 위한 개인정보 수집·이용 동의서</strong>
+            <p style="margin:6px 0 8px;">서울시는 서울형 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</p>
+            <table class="consent-table">
+              <thead>
+                <tr>
+                  <th style="width:34%;">항 목</th>
+                  <th style="width:46%;">수집ㆍ이용 목적</th>
+                  <th style="width:20%;">보유기간</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>매력 참여 종료 후 취업 정보<br>- 취업처명, 취업방법, 근로계약 형태, 고용보험 가입 여부, 수행업무</td>
+                  <td>매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
+                  <td><strong>3년</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size:12.5px; color:#374151;">※ 귀하는 개인정보 수집‧이용에 대한 동의를 거부할 수 있습니다.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">☞ 위와 같이 개인정보를 수집·이용하는 데 동의하십니까? <span class="req">*</span></label>
+            <div class="choice-grid" data-target="consentYn">
+              <button type="button" class="choice-btn" data-val="동의">동의</button>
+              <button type="button" class="choice-btn" data-val="미동의">미동의</button>
+            </div>
+            <input type="hidden" id="consentYn" value="" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">작성일자 <span class="req">*</span></label>
+            <div class="date-row">
+              <div class="date-cell">
+                <input type="number" id="signYear" value="2026" min="2020" max="2099" />
+                <span>년</span>
+              </div>
+              <div class="date-cell">
+                <input type="number" id="signMonth" min="1" max="12" placeholder="월" />
+                <span>월</span>
+              </div>
+              <div class="date-cell">
+                <input type="number" id="signDay" min="1" max="31" placeholder="일" />
+                <span>일</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="applicantName">본인 성명 <span class="req">*</span></label>
+            <input type="text" id="applicantName" placeholder="성명을 입력하세요" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 서류 2: 참여자 취업성공 수기 -->
+      <div id="formSuccessStory" style="display:none;">
+        <div class="card">
+          <h1>매력일자리 참여자 취업성공 수기</h1>
+
+          <div class="guide-banner">
+            <p style="margin:0 0 8px;">
+              현재 <strong>정규직으로 전환되었거나 / 정규직 전환을 앞두고 있는 교육생</strong>을 대상으로 취업성공 수기를 받고 있습니다.<br />
+              이번 수기는 여러분의 일자리 사업 참여 경험과 취업 준비 과정, 취업에 도움이 되었던 점 등을 다른 사람들과 나누기 위한 자료입니다.
+            </p>
+            <h3>[작성 시 참고 사항]</h3>
+            <ul>
+              <li>각 질문에 대해 자유롭게 작성해 주세요.</li>
+              <li>여러분의 실제 경험과 느낀 점을 바탕으로 작성해 주세요.</li>
+              <li>사업에 참여하면서 배운 점이나 취업에 도움이 되었던 경험을 구체적으로 작성해 주시면 좋겠습니다.</li>
+              <li>사업에 바라는 점은 앞으로 참여할 청년들에게 더 도움이 되기 위해 필요한 지원이나 기대하는 점을 중심으로 작성해 주세요.</li>
+              <li>취업을 준비하는 다른 청년들에게 전하고 싶은 응원이나 조언도 자유롭게 작성해 주세요.</li>
+            </ul>
+            <h3>[수기 활용 안내]</h3>
+            <p style="margin:0;">
+              제출해 주신 수기는 서울시 일자리 사업 홍보 및 취업지원 사례 자료로 활용될 수 있으며, 서울일자리포털 홈페이지에 게시될 수 있습니다.<br />
+              공개 시 개인의 사생활과 관련된 정보 등은 공개하지 않으며, 수기 작성자가 게시 중단을 요청하면 해당 글은 비공개 처리됩니다.<br />
+              여러분의 소중한 경험이 다른 청년들에게도 도움이 될 수 있도록 많은 관심과 참여 부탁드립니다.
+            </p>
+          </div>
+
+          <div class="section-title">□ 참여자 정보</div>
+
+          <div class="field">
+            <label class="field-label">참여자 구분 (선택 시 사업명 자동 입력) <span class="req">*</span></label>
+            <div class="choice-grid" data-target="participantGroup">
+              <button type="button" class="choice-btn" data-val="한국인">한국인</button>
+              <button type="button" class="choice-btn" data-val="외국인">외국인</button>
+            </div>
+            <input type="hidden" id="participantGroup" value="" />
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label class="field-label" for="storyProgram">사업명 (자동 입력) <span class="req">*</span></label>
+              <input type="text" id="storyProgram" readonly placeholder="위에서 한국인 또는 외국인을 선택해 주세요" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="storyName">성명 <span class="req">*</span></label>
+              <input type="text" id="storyName" placeholder="성명을 입력하세요" />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="field">
+              <label class="field-label" for="storyPeriod">참여기간 (고정) <span class="req">*</span></label>
+              <input type="text" id="storyPeriod" readonly value="(교육) 2026. 6. 15. (월) ~ 2026. 7. 27 (월)" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="storyAge">나이 <span class="req">*</span></label>
+              <input type="number" id="storyAge" min="15" max="70" placeholder="나이 (숫자만 입력)" />
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top:18px;">□ 취업 정보</div>
+          <div class="two-col">
+            <div class="field">
+              <label class="field-label" for="storyCompany">취업처 <span class="req">*</span></label>
+              <input type="text" id="storyCompany" placeholder="취업처명을 입력하세요" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="storyHireDate">
+                취업일 <span class="req">*</span>
+                <span class="inline-hint">※ 매력일자리 인턴 기업에서 직원 전환이 된 경우, 인턴십 근무 시작일을 작성해주세요.</span>
+              </label>
+              <input type="date" id="storyHireDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="storyJobField">직무분야 <span class="req">*</span></label>
+            <input type="text" id="storyJobField" placeholder="예: 마케팅·기획, 콘텐츠 제작, 해외영업 등" />
+          </div>
+
+          <div class="section-title" style="margin-top:18px;">□ 취업성공 수기 작성</div>
+
+          <div class="field">
+            <label class="field-label" for="storyQ1">1. 매력일자리 사업 참여 계기는 무엇이며, 어떤 일을 하였는지 <span class="req">*</span></label>
+            <div class="question-guide">매력일자리 사업을 알고 신청하게 된 이유, 인턴십 및 직원 전환 후 어떤 일을 하고 계신지 적어주세요!</div>
+            <textarea id="storyQ1" placeholder="내용을 작성해 주세요."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="storyQ2">2. 매력일자리 사업 참여 경험이 취업에 도움이 되었는지 <span class="req">*</span></label>
+            <div class="question-guide">매력일자리 사업 직무교육 내용, 강사님의 조언, 포트폴리오 피드백, 자소서 첨삭이 어떻게 도움이 되었는지 적어주세요!</div>
+            <textarea id="storyQ2" placeholder="내용을 작성해 주세요."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="storyQ3">3. 매력일자리 사업에 바라는 점이 있다면 <span class="req">*</span></label>
+            <div class="question-guide">어떤 점이 개선되면 좋을지 적어주세요! 무엇이 별로였는지보다, ~~ 되면 더 좋겠다는 내용으로 작성해 주세요!</div>
+            <textarea id="storyQ3" placeholder="내용을 작성해 주세요."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="storyQ4">4. 취업을 희망하는 사람들에게 하고 싶은 말 <span class="req">*</span></label>
+            <div class="question-guide">앞으로 매력일자리 사업에 참여하려는 다른 동료들, 혹은 취업을 준비하는 청년들에게 하고 싶은 말을 작성해 주세요!</div>
+            <textarea id="storyQ4" placeholder="내용을 작성해 주세요."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">【붙임】 개인정보 수집∙이용 동의서 및 유의사항</div>
+          <div class="consent-box">
+            <strong>□ 개인정보의 수집·이용</strong>
+            <ul class="notice-list">
+              <li><strong>수집·이용 목적 :</strong> 작성자 본인 확인, 매력일자리사업 성과 분석</li>
+              <li><strong>수집 항목 :</strong> 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
+              <li><strong>보유기간 및 이용기간 :</strong> <strong>5년</strong></li>
+              <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label class="field-label">(개인정보 수집·이용) 작성자 본인은 상기 개인정보 수집 및 이용에 동의하십니까? <span class="req">*</span></label>
+            <div class="choice-grid" data-target="storyPrivacyYn">
+              <button type="button" class="choice-btn" data-val="동의함">동의함</button>
+              <button type="button" class="choice-btn" data-val="동의하지 않음">동의하지 않음</button>
+            </div>
+            <input type="hidden" id="storyPrivacyYn" value="" />
+          </div>
+
+          <div class="consent-box">
+            <strong>□ 유의사항</strong>
+            <ol class="notice-list">
+              <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
+              <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
+              <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
+            </ol>
+          </div>
+
+          <div class="field">
+            <label class="field-label">(이용허락) 작성자 본인은 상기 유의사항에 동의하십니까? <span class="req">*</span></label>
+            <div class="choice-grid" data-target="storyNoticeYn">
+              <button type="button" class="choice-btn" data-val="동의함">동의함</button>
+              <button type="button" class="choice-btn" data-val="동의하지 않음">동의하지 않음</button>
+            </div>
+            <input type="hidden" id="storyNoticeYn" value="" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">작성일자 <span class="req">*</span></label>
+            <div class="date-row">
+              <div class="date-cell">
+                <input type="number" id="storyYear" value="2026" min="2020" max="2099" />
+                <span>년</span>
+              </div>
+              <div class="date-cell">
+                <input type="number" id="storyMonth" min="1" max="12" placeholder="월" />
+                <span>월</span>
+              </div>
+              <div class="date-cell">
+                <input type="number" id="storyDay" min="1" max="31" placeholder="일" />
+                <span>일</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 공통 서명 및 제출 카드 -->
+      <div class="card">
+        <div class="section-title">작성자 서명 및 제출</div>
+        <div class="field">
+          <label class="field-label">서명 <span class="req">*</span></label>
+          <div class="sig-wrap">
+            <canvas id="sigCanvas" width="680" height="150"></canvas>
+            <div class="sig-actions">
+              <span>본인 성명을 알아볼 수 있게 정자 또는 자필 서명으로 기재해 주세요.</span>
+              <button type="button" class="btn" id="clearSigBtn" style="padding:6px 10px; font-size:12.5px; flex-shrink:0;">지우기</button>
+            </div>
+          </div>
+          <div class="sig-legal-note">
+            ※ 본 서명은 실제 동의 서명과 동일한 효력을 가집니다.
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn btn-primary" id="previewBtn">서류 확인 및 PDF 출력하기</button>
+          <button type="button" class="btn btn-success" id="sendEmailBtn">이메일로 발송하기</button>
+          <div class="submit-helper-note">
+            ※ ‘이메일로 발송하기’를 누르시면 매력일자리 운영사무국 메일(kmajobmate@kmamail.kr)로 자동 제출됩니다.
+          </div>
+        </div>
+
+        <div id="statusMsg" class="msg"></div>
+      </div>
+
+      <!-- 공식 서식 PDF 미리보기 카드 -->
+      <div class="card" id="previewCard" style="display:none;">
+        <div class="section-title">작성된 서류 미리보기 (공식 PDF 출력 양식)</div>
+        <div class="doc-preview-wrap">
+
+          <!-- PDF 1: 취업 정보 및 동의서 (원본 서식 동일) -->
+          <div id="pdfSheetJobInfo" class="pdf-sheet">
+            <div class="doc-title">매력일자리 참여자 취업 정보</div>
+            <div class="doc-sub">□ 취업 정보</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width:12%;">취업분야<br>(공공/민간)</th>
+                  <th style="width:20%;">취업처명</th>
+                  <th style="width:16%;">취업방법<br>(매력근무처 취업<br>/개인취업/창업)</th>
+                  <th style="width:15%;">근로계약 형태<br>(정규직/비정규직<br>/창업)</th>
+                  <th style="width:12%;">고용보험<br>가입 여부<br>(O/X)</th>
+                  <th style="width:25%;">수행업무</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="outField">민간</td>
+                  <td id="outCompany">-</td>
+                  <td id="outMethod">개인취업</td>
+                  <td id="outContract">-</td>
+                  <td id="outInsurance">-</td>
+                  <td id="outDuty" style="text-align:left; white-space:pre-line;">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="doc-sub">□ 개인정보 수집·이용 동의</div>
+            <div class="doc-agree-box">
+              <div style="font-weight:700; margin-bottom:4px;">매력일자리 사업 참여자를 위한 개인정보 수집·이용 동의서</div>
+              <div style="margin-bottom:6px;">서울시는 서울형 매력일자리 사업 참여와 관련하여 아래와 같이 개인정보를 수집·이용하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.</div>
+              <div style="font-weight:700; margin-bottom:4px;">□ 개인정보 수집‧이용 내역</div>
+              <table class="doc-table" style="margin-bottom:6px;">
+                <thead>
+                  <tr>
+                    <th style="width:35%;">항 목</th>
+                    <th style="width:45%;">수집ㆍ이용 목적</th>
+                    <th style="width:20%;">보유기간</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align:left;">매력 참여 종료 후 취업 정보<br>- 취업처명, 취업방법, 근로계약 형태, 고용보험 가입 여부, 수행업무</td>
+                    <td style="text-align:left;">매력일자리 사업의 취업 연계 효과성 검증을 위해 사업 참여 종료 후 참여자 취업 현황 조사</td>
+                    <td><strong>3년</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div style="font-size:11.5px; margin-bottom:8px;">※ 귀하는 개인정보 수집‧이용에 대한 동의를 거부할 수 있습니다.</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; padding:6px 0; border-top:1px solid #d1d5db;">
+                <span>☞ 위와 같이 개인정보를 수집·이용하는 데 동의하십니까?</span>
+                <span id="outConsentStatus">동의 □ &nbsp;&nbsp; 미동의 □</span>
+              </div>
+              <div style="text-align:center; margin-top:8px; font-weight:700;">
+                <span id="outDate">2026년 &nbsp;&nbsp;월 &nbsp;&nbsp;일</span>
+              </div>
+              <div style="margin-top:6px; font-weight:700;">
+                본인은 위와 같이 개인정보 수집·이용에 대하여 동의합니다.
+              </div>
+              <div class="doc-sign-line">
+                <span>본인 성명</span>
+                <span id="outName" style="min-width:90px; text-align:center; border-bottom:1px solid #374151; padding:0 6px;"></span>
+                <span>(인 또는 서명)</span>
+                <img class="doc-sign-img out-sig-img" alt="서명" />
+              </div>
+            </div>
+          </div>
+
+          <!-- PDF 2: 취업성공 수기 (원본 서식 동일) -->
+          <div id="pdfSheetStory" class="pdf-sheet" style="display:none;">
+            <div class="doc-title">매력일자리 참여자 취업성공 수기</div>
+            <table class="doc-table">
+              <tbody>
+                <tr>
+                  <th style="width:12%;">참여자</th>
+                  <th style="width:14%;">사업명</th>
+                  <td id="storyOutProgram" style="width:34%; text-align:left;">-</td>
+                  <th style="width:12%;">성명</th>
+                  <td id="storyOutName" style="width:28%; text-align:left;">-</td>
+                </tr>
+                <tr>
+                  <th>참여자</th>
+                  <th>참여기간</th>
+                  <td id="storyOutPeriod" style="text-align:left;">(교육) 2026. 6. 15. (월) ~ 2026. 7. 27 (월)</td>
+                  <th>나이</th>
+                  <td id="storyOutAge" style="text-align:left;">-</td>
+                </tr>
+                <tr>
+                  <th>취업</th>
+                  <th>취업처</th>
+                  <td id="storyOutCompany" style="text-align:left;">-</td>
+                  <th>취업일</th>
+                  <td id="storyOutHireDate" style="text-align:left;">-</td>
+                </tr>
+                <tr>
+                  <th>취업</th>
+                  <th>직무분야</th>
+                  <td colspan="3" id="storyOutJobField" style="text-align:left;">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="doc-table">
+              <tbody>
+                <tr>
+                  <th style="width:34%; text-align:left;">매력일자리 사업 참여 계기는 무엇이며, 어떤 일을 하였는지</th>
+                  <td id="storyOutQ1" style="text-align:left; white-space:pre-line;">-</td>
+                </tr>
+                <tr>
+                  <th style="text-align:left;">매력일자리 사업 참여 경험이 취업에 도움이 되었는지</th>
+                  <td id="storyOutQ2" style="text-align:left; white-space:pre-line;">-</td>
+                </tr>
+                <tr>
+                  <th style="text-align:left;">매력일자리 사업에 바라는 점이 있다면</th>
+                  <td id="storyOutQ3" style="text-align:left; white-space:pre-line;">-</td>
+                </tr>
+                <tr>
+                  <th style="text-align:left;">취업을 희망하는 사람들에게 하고 싶은 말</th>
+                  <td id="storyOutQ4" style="text-align:left; white-space:pre-line;">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="doc-agree-box">
+              <div style="font-weight:700; margin-bottom:4px;">【붙임】 개인정보 수집∙이용 동의서</div>
+              <div style="margin-bottom:6px;">서울특별시는 매력일자리사업 참여자들의 개인정보 보호에 최선을 다하고 있습니다.</div>
+              <div style="font-weight:700;">□ 개인정보의 수집·이용</div>
+              <ul class="notice-list" style="margin-top:4px; margin-bottom:6px;">
+                <li>수집·이용 목적 : 작성자 본인 확인, 매력일자리사업 성과 분석</li>
+                <li>수집 항목 : 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
+                <li>보유기간 및 이용기간 : <strong>5년</strong></li>
+                <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
+              </ul>
+              <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
+                <span>(개인정보 수집·이용) 작성자 본인은 상기 개인정보 수집 및 이용에 동의하십니까?</span>
+                <span id="storyOutPrivacy">동의함 □ &nbsp; 동의하지 않음 □</span>
+              </div>
+
+              <div style="font-weight:700; margin-top:8px;">□ 유의사항</div>
+              <ol class="notice-list" style="margin-top:4px; margin-bottom:6px;">
+                <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
+                <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
+                <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
+              </ol>
+              <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
+                <span>(이용허락) 작성자 본인은 상기 유의사항에 동의하십니까?</span>
+                <span id="storyOutNotice">동의함 □ &nbsp; 동의하지 않음 □</span>
+              </div>
+
+              <div style="text-align:center; margin-top:8px; font-weight:700;">
+                <span id="storyOutDate">2026년 &nbsp;&nbsp;월 &nbsp;&nbsp;일</span>
+              </div>
+              <div class="doc-sign-line">
+                <span>작 성 자 :</span>
+                <span id="storyOutSigner" style="min-width:80px; text-align:center; border-bottom:1px solid #374151; padding:0 6px;"></span>
+                <span>(서명)</span>
+                <img class="doc-sign-img out-sig-img" alt="서명" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="action-stack">
+          <button type="button" class="btn btn-primary" id="downloadPdfBtn">PDF 파일로 다운로드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 발송 설정 모달 -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>이메일 발송 설정</h2>
+      <p class="desc" style="margin-bottom:12px;">Google Apps Script 웹 앱 URL과 수신 이메일을 저장하면 '이메일로 발송하기' 클릭 시 PDF가 자동 전송됩니다.</p>
+      <div class="field">
+        <label class="field-label" for="scriptUrlInput">Google Apps Script 웹 앱 URL</label>
+        <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="recipientEmailInput">수신 담당자 이메일</label>
+        <input type="email" id="recipientEmailInput" value="kmajobmate@kmamail.kr" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeSettingsBtn">닫기</button>
+        <button type="button" class="btn btn-primary" id="saveSettingsBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_RECIPIENT = 'kmajobmate@kmamail.kr';
+    const STORAGE_KEY_URL = 'kma_job_script_url_v1';
+    const STORAGE_KEY_EMAIL = 'kma_job_recipient_email_v1';
+
+    const PROGRAM_BY_GROUP = {
+      '한국인': 'AI를 활용한 마케팅 실무 교육 및 취업 연계 과정',
+      '외국인': '외국인 유학생 K-Marketer 양성 및 인턴십 연계 과정'
+    };
+
+    const now = new Date();
+    const curY = now.getFullYear();
+    const curM = now.getMonth() + 1;
+    const curD = now.getDate();
+
+    ['signYear', 'storyYear'].forEach(id => { document.getElementById(id).value = curY; });
+    ['signMonth', 'storyMonth'].forEach(id => { document.getElementById(id).value = curM; });
+    ['signDay', 'storyDay'].forEach(id => { document.getElementById(id).value = curD; });
+
+    function getCurrentDocType() {
+      return document.getElementById('selectedDoc').value;
+    }
+
+    // Step 1 서류 선택 카드 클릭
+    document.querySelectorAll('.doc-select-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.doc-select-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('selectedDoc').value = btn.dataset.doc;
+      });
+    });
+
+    // Step 1 -> Step 2 이동
+    document.getElementById('goToFormBtn').addEventListener('click', () => {
+      const docType = getCurrentDocType();
+      document.getElementById('step1Landing').style.display = 'none';
+      document.getElementById('step2FormArea').style.display = 'block';
+      document.getElementById('formJobInfo').style.display = docType === 'job_info' ? 'block' : 'none';
+      document.getElementById('formSuccessStory').style.display = docType === 'success_story' ? 'block' : 'none';
+      document.getElementById('previewCard').style.display = 'none';
+      document.getElementById('statusMsg').className = 'msg';
+      document.getElementById('statusMsg').textContent = '';
+      syncPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Step 2 -> Step 1 돌아가기
+    document.getElementById('backToStep1Btn').addEventListener('click', () => {
+      document.getElementById('step2FormArea').style.display = 'none';
+      document.getElementById('step1Landing').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function selectChoiceValue(targetId, val) {
+      const hiddenInput = document.getElementById(targetId);
+      const grid = document.querySelector(`.choice-grid[data-target="${targetId}"]`);
+      if (!hiddenInput || !grid) return;
+      hiddenInput.value = val;
+      grid.querySelectorAll('.choice-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === val);
+      });
+      if (targetId === 'participantGroup') {
+        document.getElementById('storyProgram').value = PROGRAM_BY_GROUP[val] || '';
+      }
+    }
+
+    // 선택 버튼 그룹
+    document.querySelectorAll('.choice-grid').forEach(grid => {
+      const targetId = grid.dataset.target;
+      grid.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectChoiceValue(targetId, btn.dataset.val);
+          syncPreview();
+        });
+      });
+    });
+
+    // 서명 캔버스
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    let drawing = false;
+    let hasSigned = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      hasSigned = true;
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      drawing = false;
+      syncPreview();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw, { passive: false });
+
+    document.getElementById('clearSigBtn').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+      syncPreview();
+    });
+
+    // 예시 채우기 (이미 입력/선택된 값은 유지하고 비어 있는 항목만 채움)
+    document.getElementById('fillSampleBtn').addEventListener('click', () => {
+      const docType = getCurrentDocType();
+      if (docType === 'job_info') {
+        if (!document.getElementById('companyName').value.trim()) {
+          document.getElementById('companyName').value = '(주)매력마케팅';
+        }
+        if (!document.getElementById('contractType').value) {
+          selectChoiceValue('contractType', '정규직');
+        }
+        if (!document.getElementById('insuranceYn').value) {
+          selectChoiceValue('insuranceYn', 'O');
+        }
+        if (!document.getElementById('jobDuty').value.trim()) {
+          document.getElementById('jobDuty').value = '디지털 콘텐츠 기획 및 SNS 마케팅 운영';
+        }
+        if (!document.getElementById('consentYn').value) {
+          selectChoiceValue('consentYn', '동의');
+        }
+        if (!document.getElementById('applicantName').value.trim()) {
+          document.getElementById('applicantName').value = '홍길동';
+        }
+      } else {
+        if (!document.getElementById('participantGroup').value) {
+          selectChoiceValue('participantGroup', '한국인');
+        }
+        if (!document.getElementById('storyName').value.trim()) {
+          document.getElementById('storyName').value = '홍길동';
+        }
+        if (!document.getElementById('storyAge').value.trim()) {
+          document.getElementById('storyAge').value = '26';
+        }
+        if (!document.getElementById('storyCompany').value.trim()) {
+          document.getElementById('storyCompany').value = '(주)매력마케팅';
+        }
+        if (!document.getElementById('storyHireDate').value.trim()) {
+          document.getElementById('storyHireDate').value = '2026-08-03';
+        }
+        if (!document.getElementById('storyJobField').value.trim()) {
+          document.getElementById('storyJobField').value = '디지털 마케팅 기획';
+        }
+        if (!document.getElementById('storyQ1').value.trim()) {
+          document.getElementById('storyQ1').value = 'AI 활용 마케팅 실무 역량을 쌓고 싶어 신청했으며, 인턴십 기간 중 콘텐츠 기획과 광고 성과 분석을 맡아 정규직 전환 후에도 브랜드 캠페인 운영을 담당하고 있습니다.';
+        }
+        if (!document.getElementById('storyQ2').value.trim()) {
+          document.getElementById('storyQ2').value = '실무 교육과 포트폴리오 피드백, 자소서 첨삭 덕분에 기업이 원하는 직무 역량을 명확히 정리할 수 있어 취업에 큰 도움이 되었습니다.';
+        }
+        if (!document.getElementById('storyQ3').value.trim()) {
+          document.getElementById('storyQ3').value = '수료생과 현직자 간 네트워킹 자리가 정기적으로 마련되면 더 좋겠습니다.';
+        }
+        if (!document.getElementById('storyQ4').value.trim()) {
+          document.getElementById('storyQ4').value = '교육과 멘토링 과정을 적극 활용해 본인만의 실무 프로젝트를 완성해 보시길 응원합니다!';
+        }
+        if (!document.getElementById('storyPrivacyYn').value) {
+          selectChoiceValue('storyPrivacyYn', '동의함');
+        }
+        if (!document.getElementById('storyNoticeYn').value) {
+          selectChoiceValue('storyNoticeYn', '동의함');
+        }
+      }
+
+      if (!hasSigned) {
+        ctx.font = 'bold 34px "Malgun Gothic", sans-serif';
+        ctx.fillStyle = '#111827';
+        const signerName = (docType === 'job_info'
+          ? document.getElementById('applicantName').value.trim()
+          : document.getElementById('storyName').value.trim()) || '홍길동';
+        ctx.fillText(signerName, 260, 88);
+        hasSigned = true;
+      }
+      syncPreview();
+      showMsg('ok', '비어 있는 항목에 예시 내용을 채웠습니다. 기존 선택·입력값은 유지됩니다.');
+    });
+
+    function showMsg(type, text) {
+      const el = document.getElementById('statusMsg');
+      el.className = 'msg ' + type;
+      el.textContent = text;
+    }
+
+    function validateForm() {
+      const docType = getCurrentDocType();
+      if (docType === 'job_info') {
+        if (!document.getElementById('companyName').value.trim()) return '취업처명을 입력해 주세요.';
+        if (!document.getElementById('contractType').value) return '근로계약 형태를 선택해 주세요.';
+        if (!document.getElementById('insuranceYn').value) return '고용보험 가입 여부를 선택해 주세요.';
+        if (!document.getElementById('jobDuty').value.trim()) return '수행업무를 입력해 주세요.';
+        if (!document.getElementById('consentYn').value) return '개인정보 수집·이용 동의 여부를 선택해 주세요.';
+        if (!document.getElementById('signYear').value || !document.getElementById('signMonth').value || !document.getElementById('signDay').value) {
+          return '작성일자를 입력해 주세요.';
+        }
+        if (!document.getElementById('applicantName').value.trim()) return '본인 성명을 입력해 주세요.';
+      } else {
+        if (!document.getElementById('participantGroup').value) return '참여자 구분(한국인/외국인)을 선택해 주세요.';
+        if (!document.getElementById('storyName').value.trim()) return '성명을 입력해 주세요.';
+        if (!document.getElementById('storyAge').value.trim()) return '나이를 입력해 주세요.';
+        if (!document.getElementById('storyCompany').value.trim()) return '취업처를 입력해 주세요.';
+        if (!document.getElementById('storyHireDate').value.trim()) return '취업일을 입력해 주세요.';
+        if (!document.getElementById('storyJobField').value.trim()) return '직무분야를 입력해 주세요.';
+        if (!document.getElementById('storyQ1').value.trim()) return '1번 수기 문항을 입력해 주세요.';
+        if (!document.getElementById('storyQ2').value.trim()) return '2번 수기 문항을 입력해 주세요.';
+        if (!document.getElementById('storyQ3').value.trim()) return '3번 수기 문항을 입력해 주세요.';
+        if (!document.getElementById('storyQ4').value.trim()) return '4번 수기 문항을 입력해 주세요.';
+        if (!document.getElementById('storyPrivacyYn').value) return '개인정보 수집·이용 동의 여부를 선택해 주세요.';
+        if (!document.getElementById('storyNoticeYn').value) return '유의사항 이용허락 동의 여부를 선택해 주세요.';
+        if (!document.getElementById('storyYear').value || !document.getElementById('storyMonth').value || !document.getElementById('storyDay').value) {
+          return '작성일자를 입력해 주세요.';
+        }
+      }
+      if (!hasSigned) return '서명란에 서명해 주세요.';
+      return '';
+    }
+
+    function formatKoreanDateDot(isoDate) {
+      if (!isoDate) return '2026. . .';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[0]}. ${Number(parts[1])}. ${Number(parts[2])}.`;
+    }
+
+    function syncPreview() {
+      const docType = getCurrentDocType();
+      const sigSrc = hasSigned ? canvas.toDataURL('image/png') : '';
+      document.querySelectorAll('.out-sig-img').forEach(img => { img.src = sigSrc; });
+
+      document.getElementById('pdfSheetJobInfo').style.display = docType === 'job_info' ? 'block' : 'none';
+      document.getElementById('pdfSheetStory').style.display = docType === 'success_story' ? 'block' : 'none';
+
+      if (docType === 'job_info') {
+        document.getElementById('outField').textContent = document.getElementById('jobField').value || '-';
+        document.getElementById('outCompany').textContent = document.getElementById('companyName').value.trim() || '-';
+        document.getElementById('outMethod').textContent = document.getElementById('jobMethod').value || '-';
+        document.getElementById('outContract').textContent = document.getElementById('contractType').value || '-';
+        document.getElementById('outInsurance').textContent = document.getElementById('insuranceYn').value || '-';
+        document.getElementById('outDuty').textContent = document.getElementById('jobDuty').value.trim() || '-';
+
+        const c = document.getElementById('consentYn').value;
+        document.getElementById('outConsentStatus').innerHTML =
+          `${c === '동의' ? '☑' : '□'} 동의 &nbsp;&nbsp; ${c === '미동의' ? '☑' : '□'} 미동의`;
+
+        const y = document.getElementById('signYear').value || '2026';
+        const m = document.getElementById('signMonth').value || '  ';
+        const d = document.getElementById('signDay').value || '  ';
+        document.getElementById('outDate').textContent = `${y}년 ${m}월 ${d}일`;
+        document.getElementById('outName').textContent = document.getElementById('applicantName').value.trim();
+      } else {
+        const name = document.getElementById('storyName').value.trim() || '-';
+        document.getElementById('storyOutProgram').textContent = document.getElementById('storyProgram').value.trim() || '-';
+        document.getElementById('storyOutName').textContent = name;
+        document.getElementById('storyOutPeriod').textContent = document.getElementById('storyPeriod').value.trim();
+        const age = document.getElementById('storyAge').value.trim();
+        document.getElementById('storyOutAge').textContent = age ? `${age}세` : '-세';
+        document.getElementById('storyOutCompany').textContent = document.getElementById('storyCompany').value.trim() || '-';
+        document.getElementById('storyOutHireDate').textContent = formatKoreanDateDot(document.getElementById('storyHireDate').value);
+        document.getElementById('storyOutJobField').textContent = document.getElementById('storyJobField').value.trim() || '-';
+
+        document.getElementById('storyOutQ1').textContent = document.getElementById('storyQ1').value.trim() || '-';
+        document.getElementById('storyOutQ2').textContent = document.getElementById('storyQ2').value.trim() || '-';
+        document.getElementById('storyOutQ3').textContent = document.getElementById('storyQ3').value.trim() || '-';
+        document.getElementById('storyOutQ4').textContent = document.getElementById('storyQ4').value.trim() || '-';
+
+        const p = document.getElementById('storyPrivacyYn').value;
+        document.getElementById('storyOutPrivacy').innerHTML =
+          `${p === '동의함' ? '☑' : '□'} 동의함 &nbsp; ${p === '동의하지 않음' ? '☑' : '□'} 동의하지 않음`;
+
+        const n = document.getElementById('storyNoticeYn').value;
+        document.getElementById('storyOutNotice').innerHTML =
+          `${n === '동의함' ? '☑' : '□'} 동의함 &nbsp; ${n === '동의하지 않음' ? '☑' : '□'} 동의하지 않음`;
+
+        const y = document.getElementById('storyYear').value || '2026';
+        const m = document.getElementById('storyMonth').value || '  ';
+        const d = document.getElementById('storyDay').value || '  ';
+        document.getElementById('storyOutDate').textContent = `${y}년 ${m}월 ${d}일`;
+        document.getElementById('storyOutSigner').textContent = document.getElementById('storyName').value.trim();
+      }
+    }
+
+    [
+      'companyName', 'jobDuty', 'signYear', 'signMonth', 'signDay', 'applicantName',
+      'storyName', 'storyAge', 'storyCompany', 'storyHireDate', 'storyJobField',
+      'storyQ1', 'storyQ2', 'storyQ3', 'storyQ4', 'storyYear', 'storyMonth', 'storyDay'
+    ].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncPreview);
+    });
+
+    function getSubmissionMeta() {
+      const docType = getCurrentDocType();
+      if (docType === 'job_info') {
+        const applicantName = document.getElementById('applicantName').value.trim() || '참여자';
+        const companyName = document.getElementById('companyName').value.trim() || '-';
+        const consentStatus = document.getElementById('consentYn').value || '-';
+        return {
+          docType,
+          docLabel: '참여자 취업 정보 및 동의서',
+          applicantName,
+          companyName,
+          consentStatus,
+          fileName: `참여자 취업 정보 및 동의서_${applicantName}.pdf`,
+          sheetElement: document.getElementById('pdfSheetJobInfo')
+        };
+      } else {
+        const applicantName = document.getElementById('storyName').value.trim() || '참여자';
+        const companyName = document.getElementById('storyCompany').value.trim() || '-';
+        const privacy = document.getElementById('storyPrivacyYn').value || '-';
+        const notice = document.getElementById('storyNoticeYn').value || '-';
+        return {
+          docType,
+          docLabel: '참여자 취업성공 수기',
+          applicantName,
+          companyName,
+          consentStatus: `개인정보:${privacy} / 이용허락:${notice}`,
+          fileName: `참여자 취업성공 수기_${applicantName}.pdf`,
+          sheetElement: document.getElementById('pdfSheetStory')
+        };
+      }
+    }
+
+    async function buildPdfDataUri() {
+      syncPreview();
+      const { sheetElement } = getSubmissionMeta();
+      const canvasImg = await html2canvas(sheetElement, { scale: 2, backgroundColor: '#ffffff' });
+      const imgData = canvasImg.toDataURL('image/jpeg', 0.92);
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 8;
+      const usableWidth = pageWidth - margin * 2;
+      const imgHeight = (canvasImg.height * usableWidth) / canvasImg.width;
+      const finalHeight = Math.min(imgHeight, pageHeight - margin * 2);
+      pdf.addImage(imgData, 'JPEG', margin, margin, usableWidth, finalHeight);
+      return pdf.output('datauristring');
+    }
+
+    document.getElementById('previewBtn').addEventListener('click', () => {
+      const err = validateForm();
+      if (err) {
+        showMsg('error', err);
+        return;
+      }
+      syncPreview();
+      const previewCard = document.getElementById('previewCard');
+      previewCard.style.display = 'block';
+      previewCard.scrollIntoView({ behavior: 'smooth' });
+      showMsg('ok', '서류가 생성되었습니다. 아래에서 확인 후 PDF로 다운로드하거나 이메일로 발송해 주세요.');
+    });
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+      const err = validateForm();
+      if (err) {
+        showMsg('error', err);
+        return;
+      }
+      const { fileName } = getSubmissionMeta();
+      const dataUri = await buildPdfDataUri();
+      const link = document.createElement('a');
+      link.href = dataUri;
+      link.download = fileName;
+      link.click();
+      showMsg('ok', `${fileName} 다운로드가 시작되었습니다.`);
+    });
+
+    const modal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      document.getElementById('scriptUrlInput').value = localStorage.getItem(STORAGE_KEY_URL) || '';
+      document.getElementById('recipientEmailInput').value = localStorage.getItem(STORAGE_KEY_EMAIL) || DEFAULT_RECIPIENT;
+      modal.classList.add('open');
+    });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      const email = document.getElementById('recipientEmailInput').value.trim() || DEFAULT_RECIPIENT;
+      localStorage.setItem(STORAGE_KEY_URL, url);
+      localStorage.setItem(STORAGE_KEY_EMAIL, email);
+      modal.classList.remove('open');
+      showMsg('ok', '발송 설정이 저장되었습니다.');
+    });
+
+    document.getElementById('sendEmailBtn').addEventListener('click', async () => {
+      const err = validateForm();
+      if (err) {
+        showMsg('error', err);
+        return;
+      }
+
+      const meta = getSubmissionMeta();
+      const scriptUrl = (localStorage.getItem(STORAGE_KEY_URL) || '').trim();
+      const recipientEmail = (localStorage.getItem(STORAGE_KEY_EMAIL) || DEFAULT_RECIPIENT).trim();
+      const pdfDataUri = await buildPdfDataUri();
+
+      if (!scriptUrl) {
+        const link = document.createElement('a');
+        link.href = pdfDataUri;
+        link.download = meta.fileName;
+        link.click();
+        const subject = encodeURIComponent(`[매력일자리 ${meta.docLabel}] ${meta.applicantName} (${meta.companyName})`);
+        const body = encodeURIComponent(`서류구분: ${meta.docLabel}\n성명: ${meta.applicantName}\n취업처명: ${meta.companyName}\n동의여부: ${meta.consentStatus}\n\n방금 다운로드된 PDF 파일을 첨부해 발송해 주세요.`);
+        window.location.href = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
+        showMsg('ok', `PDF를 저장했고 ${recipientEmail} 메일 작성을 열었습니다.`);
+        return;
+      }
+
+      const btn = document.getElementById('sendEmailBtn');
+      btn.disabled = true;
+      btn.textContent = '발송 중...';
+
+      try {
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            recipientEmail,
+            docType: meta.docType,
+            docLabel: meta.docLabel,
+            applicantName: meta.applicantName,
+            companyName: meta.companyName,
+            consentStatus: meta.consentStatus,
+            fileName: meta.fileName,
+            pdfBase64: pdfDataUri
+          })
+        });
+        showMsg('ok', `${recipientEmail}로 [${meta.docLabel}] PDF 발송 요청을 완료했습니다.`);
+      } catch (e) {
+        showMsg('error', '발송 중 오류가 발생했습니다. 설정(⚙️)의 웹 앱 URL을 확인해 주세요.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '이메일로 발송하기';
+      }
+    });
+  </script>
+</body>
+</html>
