@@ -472,6 +472,17 @@
       margin: 0 auto;
     }
 
+    .page-break-indicator {
+      width: 720px;
+      margin: 12px auto;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      border-top: 2px dashed #9ca3af;
+      padding-top: 6px;
+    }
+
     .doc-title {
       text-align: center;
       font-size: 19px;
@@ -508,7 +519,7 @@
 
     .doc-agree-box {
       border: 1px solid #374151;
-      padding: 10px 12px;
+      padding: 12px 14px;
       font-size: 12px;
       margin-top: 6px;
     }
@@ -940,7 +951,7 @@
         <div class="section-title">작성된 서류 미리보기 (공식 PDF 출력 양식)</div>
         <div class="doc-preview-wrap">
 
-          <!-- PDF 1: 취업 정보 및 동의서 (원본 서식 동일) -->
+          <!-- PDF 1: 취업 정보 및 동의서 (단일 페이지) -->
           <div id="pdfSheetJobInfo" class="pdf-sheet">
             <div class="doc-title">매력일자리 참여자 취업 정보</div>
             <div class="doc-sub">□ 취업 정보</div>
@@ -1008,95 +1019,101 @@
             </div>
           </div>
 
-          <!-- PDF 2: 취업성공 수기 (원본 서식 동일) -->
-          <div id="pdfSheetStory" class="pdf-sheet" style="display:none;">
-            <div class="doc-title">매력일자리 참여자 취업성공 수기</div>
-            <table class="doc-table">
-              <tbody>
-                <tr>
-                  <th style="width:12%;">참여자</th>
-                  <th style="width:14%;">사업명</th>
-                  <td id="storyOutProgram" style="width:34%; text-align:left;">-</td>
-                  <th style="width:12%;">성명</th>
-                  <td id="storyOutName" style="width:28%; text-align:left;">-</td>
-                </tr>
-                <tr>
-                  <th>참여자</th>
-                  <th>참여기간</th>
-                  <td id="storyOutPeriod" style="text-align:left;">(교육) 2026. 6. 15. (월) ~ 2026. 7. 27 (월)</td>
-                  <th>나이</th>
-                  <td id="storyOutAge" style="text-align:left;">-</td>
-                </tr>
-                <tr>
-                  <th>취업</th>
-                  <th>취업처</th>
-                  <td id="storyOutCompany" style="text-align:left;">-</td>
-                  <th>취업일</th>
-                  <td id="storyOutHireDate" style="text-align:left;">-</td>
-                </tr>
-                <tr>
-                  <th>취업</th>
-                  <th>직무분야</th>
-                  <td colspan="3" id="storyOutJobField" style="text-align:left;">-</td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- PDF 2: 취업성공 수기 (본문 1~2쪽 + 동의서 별도 페이지) -->
+          <div id="pdfSheetStoryWrapper" style="display:none;">
+            <div id="storyBodyBlock" class="pdf-sheet">
+              <div class="doc-title">매력일자리 참여자 취업성공 수기</div>
+              <table class="doc-table">
+                <tbody>
+                  <tr>
+                    <th style="width:12%;">참여자</th>
+                    <th style="width:14%;">사업명</th>
+                    <td id="storyOutProgram" style="width:34%; text-align:left;">-</td>
+                    <th style="width:12%;">성명</th>
+                    <td id="storyOutName" style="width:28%; text-align:left;">-</td>
+                  </tr>
+                  <tr>
+                    <th>참여자</th>
+                    <th>참여기간</th>
+                    <td id="storyOutPeriod" style="text-align:left;">(교육) 2026. 6. 15. (월) ~ 2026. 7. 27 (월)</td>
+                    <th>나이</th>
+                    <td id="storyOutAge" style="text-align:left;">-</td>
+                  </tr>
+                  <tr>
+                    <th>취업</th>
+                    <th>취업처</th>
+                    <td id="storyOutCompany" style="text-align:left;">-</td>
+                    <th>취업일</th>
+                    <td id="storyOutHireDate" style="text-align:left;">-</td>
+                  </tr>
+                  <tr>
+                    <th>취업</th>
+                    <th>직무분야</th>
+                    <td colspan="3" id="storyOutJobField" style="text-align:left;">-</td>
+                  </tr>
+                </tbody>
+              </table>
 
-            <table class="doc-table">
-              <tbody>
-                <tr>
-                  <th style="width:34%; text-align:left;">매력일자리 사업 참여 계기는 무엇이며, 어떤 일을 하였는지</th>
-                  <td id="storyOutQ1" style="text-align:left; white-space:pre-line;">-</td>
-                </tr>
-                <tr>
-                  <th style="text-align:left;">매력일자리 사업 참여 경험이 취업에 도움이 되었는지</th>
-                  <td id="storyOutQ2" style="text-align:left; white-space:pre-line;">-</td>
-                </tr>
-                <tr>
-                  <th style="text-align:left;">매력일자리 사업에 바라는 점이 있다면</th>
-                  <td id="storyOutQ3" style="text-align:left; white-space:pre-line;">-</td>
-                </tr>
-                <tr>
-                  <th style="text-align:left;">취업을 희망하는 사람들에게 하고 싶은 말</th>
-                  <td id="storyOutQ4" style="text-align:left; white-space:pre-line;">-</td>
-                </tr>
-              </tbody>
-            </table>
+              <table class="doc-table" style="margin-bottom:0;">
+                <tbody>
+                  <tr>
+                    <th style="width:34%; text-align:left;">매력일자리 사업 참여 계기는 무엇이며, 어떤 일을 하였는지</th>
+                    <td id="storyOutQ1" style="text-align:left; white-space:pre-line;">-</td>
+                  </tr>
+                  <tr>
+                    <th style="text-align:left;">매력일자리 사업 참여 경험이 취업에 도움이 되었는지</th>
+                    <td id="storyOutQ2" style="text-align:left; white-space:pre-line;">-</td>
+                  </tr>
+                  <tr>
+                    <th style="text-align:left;">매력일자리 사업에 바라는 점이 있다면</th>
+                    <td id="storyOutQ3" style="text-align:left; white-space:pre-line;">-</td>
+                  </tr>
+                  <tr>
+                    <th style="text-align:left;">취업을 희망하는 사람들에게 하고 싶은 말</th>
+                    <td id="storyOutQ4" style="text-align:left; white-space:pre-line;">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-            <div class="doc-agree-box">
-              <div style="font-weight:700; margin-bottom:4px;">【붙임】 개인정보 수집∙이용 동의서</div>
-              <div style="margin-bottom:6px;">서울특별시는 매력일자리사업 참여자들의 개인정보 보호에 최선을 다하고 있습니다.</div>
-              <div style="font-weight:700;">□ 개인정보의 수집·이용</div>
-              <ul class="notice-list" style="margin-top:4px; margin-bottom:6px;">
-                <li>수집·이용 목적 : 작성자 본인 확인, 매력일자리사업 성과 분석</li>
-                <li>수집 항목 : 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
-                <li>보유기간 및 이용기간 : <strong>5년</strong></li>
-                <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
-              </ul>
-              <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
-                <span>(개인정보 수집·이용) 작성자 본인은 상기 개인정보 수집 및 이용에 동의하십니까?</span>
-                <span id="storyOutPrivacy">동의함 □ &nbsp; 동의하지 않음 □</span>
-              </div>
+            <div class="page-break-indicator">▼ 다음 페이지 (PDF 출력 시 개인정보 수집·이용 동의서만 새 페이지로 분리 출력) ▼</div>
 
-              <div style="font-weight:700; margin-top:8px;">□ 유의사항</div>
-              <ol class="notice-list" style="margin-top:4px; margin-bottom:6px;">
-                <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
-                <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
-                <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
-              </ol>
-              <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
-                <span>(이용허락) 작성자 본인은 상기 유의사항에 동의하십니까?</span>
-                <span id="storyOutNotice">동의함 □ &nbsp; 동의하지 않음 □</span>
-              </div>
+            <div id="storyConsentBlock" class="pdf-sheet">
+              <div class="doc-agree-box" style="margin-top:0;">
+                <div style="font-weight:700; margin-bottom:4px;">【붙임】 개인정보 수집∙이용 동의서</div>
+                <div style="margin-bottom:6px;">서울특별시는 매력일자리사업 참여자들의 개인정보 보호에 최선을 다하고 있습니다.</div>
+                <div style="font-weight:700;">□ 개인정보의 수집·이용</div>
+                <ul class="notice-list" style="margin-top:4px; margin-bottom:6px;">
+                  <li>수집·이용 목적 : 작성자 본인 확인, 매력일자리사업 성과 분석</li>
+                  <li>수집 항목 : 매력일자리사업 참여이력, 성명, 나이, 취업정보</li>
+                  <li>보유기간 및 이용기간 : <strong>5년</strong></li>
+                  <li>귀하는 개인정보 제공 동의를 거부할 권리가 있으며, 동의 거부에 따른 불이익은 없습니다. 다만, 동의를 거부할 경우 본인 확인 및 성과 자료를 반영할 수 없습니다.</li>
+                </ul>
+                <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
+                  <span>(개인정보 수집·이용) 작성자 본인은 상기 개인정보 수집 및 이용에 동의하십니까?</span>
+                  <span id="storyOutPrivacy">동의함 □ &nbsp; 동의하지 않음 □</span>
+                </div>
 
-              <div style="text-align:center; margin-top:8px; font-weight:700;">
-                <span id="storyOutDate">2026년 &nbsp;&nbsp;월 &nbsp;&nbsp;일</span>
-              </div>
-              <div class="doc-sign-line">
-                <span>작 성 자 :</span>
-                <span id="storyOutSigner" style="min-width:80px; text-align:center; border-bottom:1px solid #374151; padding:0 6px;"></span>
-                <span>(서명)</span>
-                <img class="doc-sign-img out-sig-img" alt="서명" />
+                <div style="font-weight:700; margin-top:8px;">□ 유의사항</div>
+                <ol class="notice-list" style="margin-top:4px; margin-bottom:6px;">
+                  <li>제출한 취업성공 수기는 매력일자리 사업의 홍보를 위한 배포, 취업지원 사례 자료로 활용될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보는 공개하지 않습니다.</li>
+                  <li>서울일자리포털 매력일자리 홈페이지에 게재될 수 있습니다. 다만, 공개 시 개인의 사생활 침해와 상업목적에 부당하게 악용될 우려가 있는 개인정보를 공개하지 않으며, 취업성공 수기 작성자가 글 게시 중단을 요구할 경우 즉시 비공개 처리합니다.</li>
+                  <li>취업성공 수기 내용이 표절·허위 등으로 판명될 경우 이로 인한 법적·도의적 책임은 작성자 본인에게 있습니다.</li>
+                </ol>
+                <div style="display:flex; justify-content:space-between; font-weight:700; padding:4px 0; border-top:1px solid #d1d5db;">
+                  <span>(이용허락) 작성자 본인은 상기 유의사항에 동의하십니까?</span>
+                  <span id="storyOutNotice">동의함 □ &nbsp; 동의하지 않음 □</span>
+                </div>
+
+                <div style="text-align:center; margin-top:8px; font-weight:700;">
+                  <span id="storyOutDate">2026년 &nbsp;&nbsp;월 &nbsp;&nbsp;일</span>
+                </div>
+                <div class="doc-sign-line">
+                  <span>작 성 자 :</span>
+                  <span id="storyOutSigner" style="min-width:80px; text-align:center; border-bottom:1px solid #374151; padding:0 6px;"></span>
+                  <span>(서명)</span>
+                  <img class="doc-sign-img out-sig-img" alt="서명" />
+                </div>
               </div>
             </div>
           </div>
@@ -1153,7 +1170,6 @@
       return document.getElementById('selectedDoc').value;
     }
 
-    // Step 1 서류 선택 카드 클릭
     document.querySelectorAll('.doc-select-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.doc-select-btn').forEach(b => b.classList.remove('active'));
@@ -1162,7 +1178,6 @@
       });
     });
 
-    // Step 1 -> Step 2 이동
     document.getElementById('goToFormBtn').addEventListener('click', () => {
       const docType = getCurrentDocType();
       document.getElementById('step1Landing').style.display = 'none';
@@ -1176,7 +1191,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Step 2 -> Step 1 돌아가기
     document.getElementById('backToStep1Btn').addEventListener('click', () => {
       document.getElementById('step2FormArea').style.display = 'none';
       document.getElementById('step1Landing').style.display = 'block';
@@ -1196,7 +1210,6 @@
       }
     }
 
-    // 선택 버튼 그룹
     document.querySelectorAll('.choice-grid').forEach(grid => {
       const targetId = grid.dataset.target;
       grid.querySelectorAll('.choice-btn').forEach(btn => {
@@ -1207,7 +1220,6 @@
       });
     });
 
-    // 서명 캔버스
     const canvas = document.getElementById('sigCanvas');
     const ctx = canvas.getContext('2d');
     ctx.strokeStyle = '#111827';
@@ -1265,7 +1277,6 @@
       syncPreview();
     });
 
-    // 예시 채우기 (이미 입력/선택된 값은 유지하고 비어 있는 항목만 채움)
     document.getElementById('fillSampleBtn').addEventListener('click', () => {
       const docType = getCurrentDocType();
       if (docType === 'job_info') {
@@ -1391,7 +1402,7 @@
       document.querySelectorAll('.out-sig-img').forEach(img => { img.src = sigSrc; });
 
       document.getElementById('pdfSheetJobInfo').style.display = docType === 'job_info' ? 'block' : 'none';
-      document.getElementById('pdfSheetStory').style.display = docType === 'success_story' ? 'block' : 'none';
+      document.getElementById('pdfSheetStoryWrapper').style.display = docType === 'success_story' ? 'block' : 'none';
 
       if (docType === 'job_info') {
         document.getElementById('outField').textContent = document.getElementById('jobField').value || '-';
@@ -1462,8 +1473,7 @@
           applicantName,
           companyName,
           consentStatus,
-          fileName: `참여자 취업 정보 및 동의서_${applicantName}.pdf`,
-          sheetElement: document.getElementById('pdfSheetJobInfo')
+          fileName: `참여자 취업 정보 및 동의서_${applicantName}.pdf`
         };
       } else {
         const applicantName = document.getElementById('storyName').value.trim() || '참여자';
@@ -1476,26 +1486,69 @@
           applicantName,
           companyName,
           consentStatus: `개인정보:${privacy} / 이용허락:${notice}`,
-          fileName: `참여자 취업성공 수기_${applicantName}.pdf`,
-          sheetElement: document.getElementById('pdfSheetStory')
+          fileName: `참여자 취업성공 수기_${applicantName}.pdf`
         };
+      }
+    }
+
+    // 블록을 A4 페이지 단위로 추가 (높이가 1페이지를 넘으면 자연스럽게 다음 페이지로 분할)
+    async function appendElementToPdf(pdf, el, isFirstPage, marginMm = 8) {
+      const canvasImg = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const usableWidth = pageWidth - marginMm * 2;
+      const usableHeight = pageHeight - marginMm * 2;
+
+      const totalImgHeightMm = (canvasImg.height * usableWidth) / canvasImg.width;
+      const pxPerMm = canvasImg.height / totalImgHeightMm;
+      const pageSliceHeightPx = Math.floor(usableHeight * pxPerMm);
+
+      let sourceYPx = 0;
+      let sliceIndex = 0;
+
+      while (sourceYPx < canvasImg.height) {
+        if (!(isFirstPage && sliceIndex === 0)) {
+          pdf.addPage();
+        }
+        const remainingPx = canvasImg.height - sourceYPx;
+        const currentSlicePx = Math.min(pageSliceHeightPx, remainingPx);
+
+        const sliceCanvas = document.createElement('canvas');
+        sliceCanvas.width = canvasImg.width;
+        sliceCanvas.height = currentSlicePx;
+        const sliceCtx = sliceCanvas.getContext('2d');
+        sliceCtx.fillStyle = '#ffffff';
+        sliceCtx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+        sliceCtx.drawImage(
+          canvasImg,
+          0, sourceYPx, canvasImg.width, currentSlicePx,
+          0, 0, canvasImg.width, currentSlicePx
+        );
+
+        const sliceImgData = sliceCanvas.toDataURL('image/jpeg', 0.92);
+        const currentSliceHeightMm = (currentSlicePx * usableWidth) / canvasImg.width;
+        pdf.addImage(sliceImgData, 'JPEG', marginMm, marginMm, usableWidth, currentSliceHeightMm);
+
+        sourceYPx += currentSlicePx;
+        sliceIndex += 1;
       }
     }
 
     async function buildPdfDataUri() {
       syncPreview();
-      const { sheetElement } = getSubmissionMeta();
-      const canvasImg = await html2canvas(sheetElement, { scale: 2, backgroundColor: '#ffffff' });
-      const imgData = canvasImg.toDataURL('image/jpeg', 0.92);
+      const docType = getCurrentDocType();
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF('p', 'mm', 'a4');
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const usableWidth = pageWidth - margin * 2;
-      const imgHeight = (canvasImg.height * usableWidth) / canvasImg.width;
-      const finalHeight = Math.min(imgHeight, pageHeight - margin * 2);
-      pdf.addImage(imgData, 'JPEG', margin, margin, usableWidth, finalHeight);
+
+      if (docType === 'job_info') {
+        await appendElementToPdf(pdf, document.getElementById('pdfSheetJobInfo'), true, 8);
+      } else {
+        // 수기 본문은 양에 따라 1~2페이지로 구성하고, 동의서는 반드시 새 페이지부터 시작
+        await appendElementToPdf(pdf, document.getElementById('storyBodyBlock'), true, 8);
+        pdf.addPage();
+        await appendElementToPdf(pdf, document.getElementById('storyConsentBlock'), true, 8);
+      }
+
       return pdf.output('datauristring');
     }
 
